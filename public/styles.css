@@ -1,0 +1,121 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background: #f5d2aa;
+  overflow: hidden;
+}
+
+/* Full-bleed image */
+.bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.bg img#thief {
+  position: absolute;
+  right: 2vw;
+  bottom: 0;
+  height: 100vh;
+  object-fit: contain;
+  filter: contrast(1.1) saturate(1.05);
+  transform-origin: center bottom;
+  transition: transform 300ms ease, filter 400ms ease;
+}
+
+/* Mood overlay draws a smile on success or a scowl on error */
+.mood-overlay::after {
+  content: "";
+  position: absolute;
+  right: 20vw;
+  bottom: 18vh;
+  width: 18vmin;
+  height: 10vmin;
+  border: 0.9vmin solid transparent;
+  border-top: none;
+  border-bottom-left-radius: 50% 100%;
+  border-bottom-right-radius: 50% 100%;
+  transform: translateY(4vmin) scale(0);
+  transition: transform 400ms ease;
+}
+
+/* Happy */
+.happy #thief {
+  transform: translateY(-1.2vh) scale(1.02);
+  filter: saturate(1.2) brightness(1.06) hue-rotate(10deg);
+}
+.happy .mood-overlay::after {
+  border-color: #fff;
+  box-shadow: 0 0 3vmin rgba(255,255,255,.5);
+  transform: translateY(0) scale(1);
+}
+
+/* Angry shake */
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px) rotate(-0.5deg); }
+  20%, 80% { transform: translateX(3px)  rotate(0.5deg); }
+  30%, 50%, 70% { transform: translateX(-5px) rotate(-1deg); }
+  40%, 60% { transform: translateX(5px)  rotate(1deg); }
+}
+
+.angry #thief {
+  animation: shake 600ms cubic-bezier(.36,.07,.19,.97) both;
+  filter: saturate(1.1) brightness(.95) hue-rotate(-10deg);
+}
+
+.panel {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(420px, 85vw);
+  padding: 1.25rem 1.25rem 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.panel h1 {
+  margin: 0 0 .75rem;
+  font-size: 1.5rem;
+}
+
+label {
+  display: block;
+  font-size: .9rem;
+  margin-top: .5rem;
+  color: #222;
+}
+
+input {
+  width: 90%;
+  padding: .7rem .8rem;
+  margin-top: .35rem;
+  border-radius: 12px;
+  border: 1px solid #cdb89f;
+  outline: none;
+  font-size: 1rem;
+}
+
+input:focus {
+  border-color: #222;
+}
+
+button {
+  margin-top: .9rem;
+  padding: .75rem 1rem;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  background: #222;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#msg {
+  min-height: 1.2rem;
+  font-size: .95rem;
+  margin-top: .6rem;
+}

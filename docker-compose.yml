@@ -1,0 +1,33 @@
+version: "3.9"
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw
+      MYSQL_DATABASE: appdb
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d:ro
+
+  web:
+    build: .
+    depends_on:
+      - db
+    environment:
+      - PORT=3000
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=rootpw
+      - DB_NAME=appdb
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./public:/app/public:ro
+      - ./countries.json:/app/countries.json:ro
+      - ./.env:/app/.env:ro
+
+volumes:
+  dbdata:
